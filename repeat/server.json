@@ -1,0 +1,61 @@
+{
+  "source": "Local Caddy access trace. Routes omit identifiers. Times are UTC.",
+  "requests": [
+    {
+      "time_utc": "2026-12-13T20:22:43.049388+00:00",
+      "method": "GET",
+      "route": "/project/{project}/ai",
+      "status": 200,
+      "duration_seconds": 0.446365624,
+      "size_bytes": 21198
+    },
+    {
+      "time_utc": "2026-12-13T20:22:48.709810+00:00",
+      "method": "GET",
+      "route": "/api/projects/{project}/conversations/{conversation}/",
+      "status": 200,
+      "duration_seconds": 0.873734913,
+      "size_bytes": 6249
+    },
+    {
+      "time_utc": "2026-12-13T20:23:26.643246+00:00",
+      "method": "GET",
+      "route": "/project/{project}/ai",
+      "status": 502,
+      "duration_seconds": 0.000437137,
+      "size_bytes": 0
+    },
+    {
+      "time_utc": "2026-12-13T20:27:03.224593+00:00",
+      "method": "GET",
+      "route": "/project/{project}/ai",
+      "status": 200,
+      "duration_seconds": 0.205974137,
+      "size_bytes": 21252
+    },
+    {
+      "time_utc": "2026-12-13T20:27:23.864084+00:00",
+      "method": "GET",
+      "route": "/api/projects/{project}/conversations/{conversation}/",
+      "status": 200,
+      "duration_seconds": 0.749144037,
+      "size_bytes": 6249
+    },
+    {
+      "time_utc": "2026-12-13T20:27:42.151536+00:00",
+      "method": "GET",
+      "route": "/project/{project}/ai",
+      "status": 200,
+      "duration_seconds": 0.226657372,
+      "size_bytes": 21252
+    },
+    {
+      "time_utc": "2026-12-13T20:27:50.213487+00:00",
+      "method": "GET",
+      "route": "/api/projects/{project}/conversations/{conversation}/",
+      "status": 200,
+      "duration_seconds": 0.228999105,
+      "size_bytes": 6249
+    }
+  ]
+}

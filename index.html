@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keyboard scrolling in PostHog AI chat</title><style>:root{color-scheme:light;--paper:#f7f7f3;--ink:#202823;--teal:#00644d;--line:#d5dcd7;--sub:#50605b}
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:32px clamp(15px,4vw,52px) 80px}header{border-top:5px solid var(--ink);padding-top:16px}
+nav,.meta,figcaption>div{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+nav{font-size:14px;font-weight:600}a{color:var(--teal);text-underline-offset:3px}a:hover{color:#762f12}a:focus-visible{outline:3px solid #1666e5;outline-offset:3px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-.04em;margin:36px 0 15px}h2{font-size:26px;line-height:1.23;margin:0 0 14px;letter-spacing:-.02em}
+p{margin:8px 0 14px;max-width:86ch}.lead{font-size:20px;line-height:1.48;max-width:72ch}
+section{margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+.meta,small,time{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}.meta{justify-content:flex-start}
+code{font-size:.92em;overflow-wrap:anywhere}strong{font-weight:660}.pass{color:var(--teal);background:#d8efe5;border-radius:4px;padding:4px 10px;font-weight:700}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:16px;margin:18px 0}
+figure{min-width:0;background:white;border:1px solid var(--line);margin:0;border-radius:8px}
+figure>a{display:block;border-radius:8px 8px 0 0}img{display:block;width:100%;height:auto;border-radius:inherit}
+figcaption{border-top:1px solid var(--line);padding:12px 16px 14px;line-height:1.4}
+figcaption p{margin:8px 0;font-size:15px}figcaption code{font-size:13px;color:var(--sub)}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px;text-align:left}
+td,th{padding:12px 15px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#e8ede9;font-weight:600}
+li{margin-bottom:6px}.path{font-size:13px;overflow-wrap:anywhere;color:var(--sub)}details{margin:14px 0}summary{cursor:pointer;font-weight:600;color:var(--teal)}@media print{figure,table{break-inside:avoid}main{padding:0}}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e8ede9;padding:14px;font-size:14px}
+
+section:first-of-type{margin-top:20px} section:first-of-type p:first-child{font-size:19px} table{display:block;overflow:auto} h2:not(:first-child){margin-top:30px}</style></head><body><main><header><nav><span>PostHog AI · Browser test</span><a href="#before">Before</a><a href="#after">After</a><a href="#repeat">Repeat</a><a href="#requests">Requests and limits</a></nav><h1>Keyboard scrolling in PostHog AI chat</h1></header><section><p><strong>Passed in Chromium.</strong> After a click on text or blank space, Down moved the chat 40 px and Up returned it to the starting position. Neither action required Tab.</p>
+<p><a href="https://github.com/PostHog/posthog/pull/150430">PostHog PR #150430</a> · 13 December 2026 · Base <code>91bf421c3</code> · Branch <code>fix-ai-chat-keyboard-scroll-focus</code></p>
+<h2>What changed</h2>
+<p>Before the fix, clicking an assistant paragraph focused the outer <code>&lt;main&gt;</code>. The conversation scrolled in an inner pane. Giving that pane <code>tabIndex={-1}</code> lets it take click focus without adding a Tab stop.</p>
+<table>
+<thead>
+<tr>
+<th>Run and target</th>
+<th>Focus</th>
+<th style="text-align:right">Start</th>
+<th style="text-align:right">First key</th>
+<th style="text-align:right">Second key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before · Reply</td>
+<td>Outer page</td>
+<td style="text-align:right">2,126 px</td>
+<td style="text-align:right">Down · 2,126 px</td>
+<td style="text-align:right">Up · 2,126 px</td>
+</tr>
+<tr>
+<td>Repeat · Same reply</td>
+<td>Chat pane</td>
+<td style="text-align:right">2,126 px</td>
+<td style="text-align:right">Down · 2,166 px</td>
+<td style="text-align:right">Up · 2,126 px</td>
+</tr>
+<tr>
+<td>Repeat · Blank margin</td>
+<td>Chat pane</td>
+<td style="text-align:right">2,126 px</td>
+<td style="text-align:right">Down · 2,166 px</td>
+<td style="text-align:right">Up · 2,126 px</td>
+</tr>
+<tr>
+<td>First fixed run · Reply</td>
+<td>Chat pane</td>
+<td style="text-align:right">2,090 px</td>
+<td style="text-align:right">Down · 2,130 px</td>
+<td style="text-align:right">Up · 2,090 px</td>
+</tr>
+<tr>
+<td>First fixed run · Blank margin</td>
+<td>Chat pane</td>
+<td style="text-align:right">2,090 px</td>
+<td style="text-align:right">Up · 2,050 px</td>
+<td style="text-align:right">Down · 2,090 px</td>
+</tr>
+<tr>
+<td>First fixed run · Link after Tab</td>
+<td>Link</td>
+<td style="text-align:right">0 px</td>
+<td style="text-align:right">Down · 40 px</td>
+<td style="text-align:right">Up · 0 px</td>
+</tr>
+<tr>
+<td>Repeat · Unsent draft</td>
+<td>Composer</td>
+<td style="text-align:right">Caret 13</td>
+<td style="text-align:right">Up · Caret 0</td>
+<td style="text-align:right">Down · Caret 13</td>
+</tr>
+</tbody>
+</table>
+<p>The baseline only tested the text click and Tab workaround. The fixed runs also checked blank space and draft editing. The outer page stayed at 0 px during the fixed click tests. These distances describe the observed browser behavior.</p>
+<h2>How to reproduce</h2>
+<ol>
+<li>Open a long conversation in full-page PostHog AI. Scroll away from both ends.</li>
+<li>Click plain assistant text. Press Down and Up without pressing Tab. Check whether the text moves and returns.</li>
+<li>Click the composer, then blank space alongside a message. Repeat both arrow keys.</li>
+<li>Press Tab to reach a link inside the chat and try the arrows. Then edit a draft and check that the arrows move the caret. Clear the draft without sending it.</li>
+</ol>
+<p>Codex used a signed-in local session with 16 synthetic questions and 16 replies. The baseline and first fixed run used the same tab. The repeat used a new tab in that session after a backend restart. The browser captured all 48 full 1280 × 720 viewports with <code>tab.screenshot({fullPage:false})</code>. The step logs record focus, <code>scrollTop</code> and the caret position when available. Times are UTC.</p>
+</section><section id="before"><h2>Before the fix</h2><p>Two Tab presses reached a link in the conversation and restored scrolling. Step 6 caught a repaint. The following two frames show the messages.</p>
+<p><a href="before/steps.json">Step measurements</a> · <a href="before/server.json">Server trace</a></p><div class="frames"><figure><a href="before/01-before-click.jpg"><img alt="01 · Before click. The reply box had focus. The conversation had room to scroll in either direction." height="720" src="before/01-before-click.jpg" width="1280"/></a>
+<figcaption><div><strong>01 · Before click</strong><time datetime="2026-12-13T20:13:51.365Z">20:13:51.365 UTC</time></div><p>The reply box had focus. The conversation had room to scroll in either direction.</p>
+<code>Reply box · Scroll 2,126 / 2,846 px</code></figcaption></figure><figure><a href="before/02-clicked-response.jpg"><img alt="02 · Clicked response. Clicking the plain text in week 12 focused the outer main element." height="720" src="before/02-clicked-response.jpg" width="1280"/></a>
+<figcaption><div><strong>02 · Clicked response</strong><time datetime="2026-12-13T20:13:56.850Z">20:13:56.850 UTC</time></div><p>Clicking the plain text in week 12 focused the outer main element.</p>
+<code>Outer main · Scroll 2,126 / 2,846 px</code></figcaption></figure><figure><a href="before/03-down.jpg"><img alt="03 · Down. Down left the same text in place." height="720" src="before/03-down.jpg" width="1280"/></a>
+<figcaption><div><strong>03 · Down</strong><time datetime="2026-12-13T20:13:57.413Z">20:13:57.413 UTC</time></div><p>Down left the same text in place.</p>
+<code>Outer main · Scroll 2,126 / 2,846 px</code></figcaption></figure><figure><a href="before/04-up.jpg"><img alt="04 · Up. Up also left the same text in place." height="720" src="before/04-up.jpg" width="1280"/></a>
+<figcaption><div><strong>04 · Up</strong><time datetime="2026-12-13T20:13:57.887Z">20:13:57.887 UTC</time></div><p>Up also left the same text in place.</p>
+<code>Outer main · Scroll 2,126 / 2,846 px</code></figcaption></figure><figure><a href="before/05-tab.jpg"><img alt="05 · Tab. The first Tab reached the Copy link button in the header." height="720" src="before/05-tab.jpg" width="1280"/></a>
+<figcaption><div><strong>05 · Tab</strong><time datetime="2026-12-13T20:13:58.345Z">20:13:58.345 UTC</time></div><p>The first Tab reached the Copy link button in the header.</p>
+<code>Button · Scroll 2,126 / 2,846 px</code></figcaption></figure><figure><a href="before/06-tab.jpg"><img alt="06 · Tab. Tab reached a link in the chat. The screenshot caught a repaint." height="720" src="before/06-tab.jpg" width="1280"/></a>
+<figcaption><div><strong>06 · Tab</strong><time datetime="2026-12-13T20:13:58.849Z">20:13:58.849 UTC</time></div><p>Tab reached a link in the chat. The screenshot caught a repaint.</p>
+<code>Link · Scroll 0 / 2,688 px</code></figcaption></figure><figure><a href="before/07-down.jpg"><img alt="07 · Down. With the link focused, Down scrolled the chat by 40 px." height="720" src="before/07-down.jpg" width="1280"/></a>
+<figcaption><div><strong>07 · Down</strong><time datetime="2026-12-13T20:14:02.769Z">20:14:02.769 UTC</time></div><p>With the link focused, Down scrolled the chat by 40 px.</p>
+<code>Link · Scroll 40 / 2,688 px</code></figcaption></figure><figure><a href="before/08-up.jpg"><img alt="08 · Up. Up returned the conversation to the top." height="720" src="before/08-up.jpg" width="1280"/></a>
+<figcaption><div><strong>08 · Up</strong><time datetime="2026-12-13T20:14:03.280Z">20:14:03.280 UTC</time></div><p>Up returned the conversation to the top.</p>
+<code>Link · Scroll 0 / 2,688 px</code></figcaption></figure></div></section><section id="after"><h2>First fixed run</h2><p>Django started on master, so the debug bar still shows that branch. The reloaded frontend had the fix. The chat pane exposed <code>tabindex=&quot;-1&quot;</code>. Step 17 has an earlier timestamp than step 16. The log keeps both original timestamps.</p>
+<p><a href="after/steps.json">Step measurements</a> · <a href="after/server.json">Server trace</a></p><div class="frames"><figure><a href="after/01-initial-view.jpg"><img alt="01 · Initial view. The existing local session shows the saved conversation before reloading." height="720" src="after/01-initial-view.jpg" width="1280"/></a>
+<figcaption><div><strong>01 · Initial view</strong><time datetime="2026-12-13T20:20:54.711Z">20:20:54.711 UTC</time></div><p>The existing local session shows the saved conversation before reloading.</p>
+<code>Link · Scroll 0 / 2,688 px</code></figcaption></figure><figure><a href="after/02-reloaded.jpg"><img alt="02 · Reloaded. The signed-in local app loaded the reading club conversation and its reply box." height="720" src="after/02-reloaded.jpg" width="1280"/></a>
+<figcaption><div><strong>02 · Reloaded</strong><time datetime="2026-12-13T20:21:03.531Z">20:21:03.531 UTC</time></div><p>The signed-in local app loaded the reading club conversation and its reply box.</p>
+<code>Reply box · Scroll 2,782 / 2,818 px · Caret 0</code></figcaption></figure><figure><a href="after/03-middle-of-thread.jpg"><img alt="03 · Middle of thread. The wheel moved the conversation away from both boundaries." height="720" src="after/03-middle-of-thread.jpg" width="1280"/></a>
+<figcaption><div><strong>03 · Middle of thread</strong><time datetime="2026-12-13T20:21:13.647Z">20:21:13.647 UTC</time></div><p>The wheel moved the conversation away from both boundaries.</p>
+<code>Reply box · Scroll 2,090 / 2,846 px · Caret 0</code></figcaption></figure><figure><a href="after/04-click-text.jpg"><img alt="04 · Click text. Clicking the assistant paragraph at 448, 203 focused the message pane." height="720" src="after/04-click-text.jpg" width="1280"/></a>
+<figcaption><div><strong>04 · Click text</strong><time datetime="2026-12-13T20:21:19.963Z">20:21:19.963 UTC</time></div><p>Clicking the assistant paragraph at 448, 203 focused the message pane.</p>
+<code>Chat pane · Scroll 2,090 / 2,846 px</code></figcaption></figure><figure><a href="after/05-text-down.jpg"><img alt="05 · Text Down. Codex pressed Down once without changing focus." height="720" src="after/05-text-down.jpg" width="1280"/></a>
+<figcaption><div><strong>05 · Text Down</strong><time datetime="2026-12-13T20:21:20.437Z">20:21:20.437 UTC</time></div><p>Codex pressed Down once without changing focus.</p>
+<code>Chat pane · Scroll 2,130 / 2,846 px</code></figcaption></figure><figure><a href="after/06-text-up.jpg"><img alt="06 · Text Up. Codex pressed Up once without changing focus." height="720" src="after/06-text-up.jpg" width="1280"/></a>
+<figcaption><div><strong>06 · Text Up</strong><time datetime="2026-12-13T20:21:20.884Z">20:21:20.884 UTC</time></div><p>Codex pressed Up once without changing focus.</p>
+<code>Chat pane · Scroll 2,090 / 2,846 px</code></figcaption></figure><figure><a href="after/07-reset-focus.jpg"><img alt="07 · Reset focus. Clicking the empty reply box gave the editor focus." height="720" src="after/07-reset-focus.jpg" width="1280"/></a>
+<figcaption><div><strong>07 · Reset focus</strong><time datetime="2026-12-13T20:21:34.942Z">20:21:34.942 UTC</time></div><p>Clicking the empty reply box gave the editor focus.</p>
+<code>Reply box · Scroll 2,090 / 2,846 px · Caret 0</code></figcaption></figure><figure><a href="after/08-click-space.jpg"><img alt="08 · Click space. Codex clicked the blank left margin of the conversation at 240, 215." height="720" src="after/08-click-space.jpg" width="1280"/></a>
+<figcaption><div><strong>08 · Click space</strong><time datetime="2026-12-13T20:21:35.496Z">20:21:35.496 UTC</time></div><p>Codex clicked the blank left margin of the conversation at 240, 215.</p>
+<code>Chat pane · Scroll 2,090 / 2,846 px</code></figcaption></figure><figure><a href="after/09-space-up.jpg"><img alt="09 · Space Up. Codex pressed Up once without changing focus." height="720" src="after/09-space-up.jpg" width="1280"/></a>
+<figcaption><div><strong>09 · Space Up</strong><time datetime="2026-12-13T20:21:35.942Z">20:21:35.942 UTC</time></div><p>Codex pressed Up once without changing focus.</p>
+<code>Chat pane · Scroll 2,050 / 2,846 px</code></figcaption></figure><figure><a href="after/10-space-down.jpg"><img alt="10 · Space Down. Codex pressed Down once without changing focus." height="720" src="after/10-space-down.jpg" width="1280"/></a>
+<figcaption><div><strong>10 · Space Down</strong><time datetime="2026-12-13T20:21:36.423Z">20:21:36.423 UTC</time></div><p>Codex pressed Down once without changing focus.</p>
+<code>Chat pane · Scroll 2,090 / 2,846 px</code></figcaption></figure><figure><a href="after/11-tab.jpg"><img alt="11 · Tab. Codex pressed Tab from the message pane to reach the next control." height="720" src="after/11-tab.jpg" width="1280"/></a>
+<figcaption><div><strong>11 · Tab</strong><time datetime="2026-12-13T20:21:37.060Z">20:21:37.060 UTC</time></div><p>Codex pressed Tab from the message pane to reach the next control.</p>
+<code>Link · Scroll 0 / 2,688 px</code></figcaption></figure><figure><a href="after/12-link-down.jpg"><img alt="12 · Link Down. Codex pressed Down once without changing focus." height="720" src="after/12-link-down.jpg" width="1280"/></a>
+<figcaption><div><strong>12 · Link Down</strong><time datetime="2026-12-13T20:21:42.949Z">20:21:42.949 UTC</time></div><p>Codex pressed Down once without changing focus.</p>
+<code>Link · Scroll 40 / 2,688 px</code></figcaption></figure><figure><a href="after/13-link-up.jpg"><img alt="13 · Link Up. Codex pressed Up once without changing focus." height="720" src="after/13-link-up.jpg" width="1280"/></a>
+<figcaption><div><strong>13 · Link Up</strong><time datetime="2026-12-13T20:21:43.456Z">20:21:43.456 UTC</time></div><p>Codex pressed Up once without changing focus.</p>
+<code>Link · Scroll 0 / 2,688 px</code></figcaption></figure><figure><a href="after/14-composer-focus.jpg"><img alt="14 · Composer focus. Codex clicked the empty reply box again." height="720" src="after/14-composer-focus.jpg" width="1280"/></a>
+<figcaption><div><strong>14 · Composer focus</strong><time datetime="2026-12-13T20:21:44.094Z">20:21:44.094 UTC</time></div><p>Codex clicked the empty reply box again.</p>
+<code>Reply box · Scroll 0 / 2,688 px · Caret 0</code></figcaption></figure><figure><a href="after/15-unsent-draft.jpg"><img alt="15 · Unsent draft. Codex typed a temporary draft without submitting it." height="720" src="after/15-unsent-draft.jpg" width="1280"/></a>
+<figcaption><div><strong>15 · Unsent draft</strong><time datetime="2026-12-13T20:21:44.844Z">20:21:44.844 UTC</time></div><p>Codex typed a temporary draft without submitting it.</p>
+<code>Reply box · Scroll 0 / 2,688 px · Caret 13</code></figcaption></figure><figure><a href="after/16-draft-up.jpg"><img alt="16 · Draft Up. Codex pressed Up once without changing focus." height="720" src="after/16-draft-up.jpg" width="1280"/></a>
+<figcaption><div><strong>16 · Draft Up</strong><time datetime="2026-12-13T20:21:45.383Z">20:21:45.383 UTC</time></div><p>Codex pressed Up once without changing focus.</p>
+<code>Reply box · Scroll 0 / 2,688 px · Caret 0</code></figcaption></figure><figure><a href="after/17-draft-down.jpg"><img alt="17 · Draft Down. Down returned the caret to the end. This timestamp precedes the previous step." height="720" src="after/17-draft-down.jpg" width="1280"/></a>
+<figcaption><div><strong>17 · Draft Down</strong><time datetime="2026-12-13T20:21:44.041Z">20:21:44.041 UTC</time></div><p>Down returned the caret to the end. This timestamp precedes the previous step.</p>
+<code>Reply box · Scroll 0 / 2,688 px · Caret 13</code></figcaption></figure><figure><a href="after/18-cleared-draft.jpg"><img alt="18 · Cleared draft. Codex removed the temporary draft. The reply box is empty again." height="720" src="after/18-cleared-draft.jpg" width="1280"/></a>
+<figcaption><div><strong>18 · Cleared draft</strong><time datetime="2026-12-13T20:21:49.777Z">20:21:49.777 UTC</time></div><p>Codex removed the temporary draft. The reply box is empty again.</p>
+<code>Reply box · Scroll 0 / 2,688 px · Caret 0</code></figcaption></figure></div></section><section id="repeat"><h2>Repeat on the fix branch</h2><p>A development reload interrupted steps 3 through 5. Those frames are inconclusive. Steps 6 through 22 show the successful repeat with timestamps in order. The text click matched the baseline at (448, 371). The blank margin click was at (240, 215). With a link focused, the browser sampled the chat position at 0, 38 and 0 px. The composer retained focus during editing. Codex cleared the draft without sending it.</p>
+<p><a href="repeat/steps.json">Step measurements</a> · <a href="repeat/server.json">Server trace</a></p><div class="frames"><figure><a href="repeat/01-chat-loaded.jpg"><img alt="01 · Chat loaded. The signed-in browser opened the same local conversation on the fix branch." height="720" src="repeat/01-chat-loaded.jpg" width="1280"/></a>
+<figcaption><div><strong>01 · Chat loaded</strong><time datetime="2026-12-13T20:27:28.061Z">20:27:28.061 UTC</time></div><p>The signed-in browser opened the same local conversation on the fix branch.</p>
+<code>Reply box · Scroll 2,818 / 2,818 px · Caret 0</code></figcaption></figure><figure><a href="repeat/02-scroll-up.jpg"><img alt="02 · Scroll up. The mouse wheel moved the conversation away from its lower limit." height="720" src="repeat/02-scroll-up.jpg" width="1280"/></a>
+<figcaption><div><strong>02 · Scroll up</strong><time datetime="2026-12-13T20:27:37.212Z">20:27:37.212 UTC</time></div><p>The mouse wheel moved the conversation away from its lower limit.</p>
+<code>Reply box · Scroll 2,126 / 2,846 px · Caret 0</code></figcaption></figure><figure><a href="repeat/03-click-text.jpg"><img alt="03 · Inconclusive · Click text. The app was reloading. This frame cannot establish focus or movement." height="720" src="repeat/03-click-text.jpg" width="1280"/></a>
+<figcaption><div><strong>03 · Inconclusive · Click text</strong><time datetime="2026-12-13T20:27:43.777Z">20:27:43.777 UTC</time></div><p>The app was reloading. This frame cannot establish focus or movement.</p>
+<code>No chat measurements</code></figcaption></figure><figure><a href="repeat/04-text-down.jpg"><img alt="04 · Inconclusive · Text down. The app was reloading. This frame cannot establish focus or movement." height="720" src="repeat/04-text-down.jpg" width="1280"/></a>
+<figcaption><div><strong>04 · Inconclusive · Text down</strong><time datetime="2026-12-13T20:27:44.165Z">20:27:44.165 UTC</time></div><p>The app was reloading. This frame cannot establish focus or movement.</p>
+<code>No chat measurements</code></figcaption></figure><figure><a href="repeat/05-text-up.jpg"><img alt="05 · Inconclusive · Text up. The app was reloading. This frame cannot establish focus or movement." height="720" src="repeat/05-text-up.jpg" width="1280"/></a>
+<figcaption><div><strong>05 · Inconclusive · Text up</strong><time datetime="2026-12-13T20:27:44.603Z">20:27:44.603 UTC</time></div><p>The app was reloading. This frame cannot establish focus or movement.</p>
+<code>No chat measurements</code></figcaption></figure><figure><a href="repeat/06-reloaded-chat.jpg"><img alt="06 · Reloaded chat. The conversation returned after a development reload. The previous three captures are inconclusive." height="720" src="repeat/06-reloaded-chat.jpg" width="1280"/></a>
+<figcaption><div><strong>06 · Reloaded chat</strong><time datetime="2026-12-13T20:28:04.700Z">20:28:04.700 UTC</time></div><p>The conversation returned after a development reload. The previous three captures are inconclusive.</p>
+<code>Reply box · Scroll 2,818 / 2,818 px · Caret 0</code></figcaption></figure><figure><a href="repeat/07-position-chat.jpg"><img alt="07 · Position chat. The chat has room to scroll in both directions." height="720" src="repeat/07-position-chat.jpg" width="1280"/></a>
+<figcaption><div><strong>07 · Position chat</strong><time datetime="2026-12-13T20:28:05.318Z">20:28:05.318 UTC</time></div><p>The chat has room to scroll in both directions.</p>
+<code>Reply box · Scroll 2,126 / 2,846 px · Caret 0</code></figcaption></figure><figure><a href="repeat/08-assistant-paragraph.jpg"><img alt="08 · Assistant paragraph. Codex clicked the same paragraph at (448, 371) as on master." height="720" src="repeat/08-assistant-paragraph.jpg" width="1280"/></a>
+<figcaption><div><strong>08 · Assistant paragraph</strong><time datetime="2026-12-13T20:28:12.668Z">20:28:12.668 UTC</time></div><p>Codex clicked the same paragraph at (448, 371) as on master.</p>
+<code>Chat pane · Scroll 2,126 / 2,846 px</code></figcaption></figure><figure><a href="repeat/09-paragraph-down.jpg"><img alt="09 · Paragraph down. Codex pressed Down without pressing Tab." height="720" src="repeat/09-paragraph-down.jpg" width="1280"/></a>
+<figcaption><div><strong>09 · Paragraph down</strong><time datetime="2026-12-13T20:28:13.137Z">20:28:13.137 UTC</time></div><p>Codex pressed Down without pressing Tab.</p>
+<code>Chat pane · Scroll 2,166 / 2,846 px</code></figcaption></figure><figure><a href="repeat/10-paragraph-up.jpg"><img alt="10 · Paragraph up. Codex pressed Up without pressing Tab." height="720" src="repeat/10-paragraph-up.jpg" width="1280"/></a>
+<figcaption><div><strong>10 · Paragraph up</strong><time datetime="2026-12-13T20:28:13.554Z">20:28:13.554 UTC</time></div><p>Codex pressed Up without pressing Tab.</p>
+<code>Chat pane · Scroll 2,126 / 2,846 px</code></figcaption></figure><figure><a href="repeat/11-focus-composer.jpg"><img alt="11 · Focus composer. Codex clicked the composer to reset focus." height="720" src="repeat/11-focus-composer.jpg" width="1280"/></a>
+<figcaption><div><strong>11 · Focus composer</strong><time datetime="2026-12-13T20:28:14.108Z">20:28:14.108 UTC</time></div><p>Codex clicked the composer to reset focus.</p>
+<code>Reply box · Scroll 2,126 / 2,846 px · Caret 0</code></figcaption></figure><figure><a href="repeat/12-blank-space.jpg"><img alt="12 · Blank space. Codex clicked empty space inside the chat at (240, 215)." height="720" src="repeat/12-blank-space.jpg" width="1280"/></a>
+<figcaption><div><strong>12 · Blank space</strong><time datetime="2026-12-13T20:28:14.685Z">20:28:14.685 UTC</time></div><p>Codex clicked empty space inside the chat at (240, 215).</p>
+<code>Chat pane · Scroll 2,126 / 2,846 px</code></figcaption></figure><figure><a href="repeat/13-space-down.jpg"><img alt="13 · Space down. Codex pressed Down without pressing Tab." height="720" src="repeat/13-space-down.jpg" width="1280"/></a>
+<figcaption><div><strong>13 · Space down</strong><time datetime="2026-12-13T20:28:15.140Z">20:28:15.140 UTC</time></div><p>Codex pressed Down without pressing Tab.</p>
+<code>Chat pane · Scroll 2,166 / 2,846 px</code></figcaption></figure><figure><a href="repeat/14-space-up.jpg"><img alt="14 · Space up. Codex pressed Up without pressing Tab." height="720" src="repeat/14-space-up.jpg" width="1280"/></a>
+<figcaption><div><strong>14 · Space up</strong><time datetime="2026-12-13T20:28:15.618Z">20:28:15.618 UTC</time></div><p>Codex pressed Up without pressing Tab.</p>
+<code>Chat pane · Scroll 2,126 / 2,846 px</code></figcaption></figure><figure><a href="repeat/15-tab.jpg"><img alt="15 · Tab. Codex pressed Tab to reach the next interactive element." height="720" src="repeat/15-tab.jpg" width="1280"/></a>
+<figcaption><div><strong>15 · Tab</strong><time datetime="2026-12-13T20:28:21.688Z">20:28:21.688 UTC</time></div><p>Codex pressed Tab to reach the next interactive element.</p>
+<code>Link · Scroll 0 / 2,688 px</code></figcaption></figure><figure><a href="repeat/16-link-down.jpg"><img alt="16 · Link down. Codex pressed Down with the link focused." height="720" src="repeat/16-link-down.jpg" width="1280"/></a>
+<figcaption><div><strong>16 · Link down</strong><time datetime="2026-12-13T20:28:22.117Z">20:28:22.117 UTC</time></div><p>Codex pressed Down with the link focused.</p>
+<code>Link · Scroll 38 / 2,688 px</code></figcaption></figure><figure><a href="repeat/17-link-up.jpg"><img alt="17 · Link up. Codex pressed Up with the link focused." height="720" src="repeat/17-link-up.jpg" width="1280"/></a>
+<figcaption><div><strong>17 · Link up</strong><time datetime="2026-12-13T20:28:22.638Z">20:28:22.638 UTC</time></div><p>Codex pressed Up with the link focused.</p>
+<code>Link · Scroll 0 / 2,688 px</code></figcaption></figure><figure><a href="repeat/18-empty-composer.jpg"><img alt="18 · Empty composer. Codex returned to the composer." height="720" src="repeat/18-empty-composer.jpg" width="1280"/></a>
+<figcaption><div><strong>18 · Empty composer</strong><time datetime="2026-12-13T20:28:23.291Z">20:28:23.291 UTC</time></div><p>Codex returned to the composer.</p>
+<code>Reply box · Scroll 0 / 2,688 px · Caret 0</code></figcaption></figure><figure><a href="repeat/19-draft.jpg"><img alt="19 · Draft. Codex entered a temporary draft." height="720" src="repeat/19-draft.jpg" width="1280"/></a>
+<figcaption><div><strong>19 · Draft</strong><time datetime="2026-12-13T20:28:23.941Z">20:28:23.941 UTC</time></div><p>Codex entered a temporary draft.</p>
+<code>Reply box · Scroll 0 / 2,688 px · Caret 13</code></figcaption></figure><figure><a href="repeat/20-caret-up.jpg"><img alt="20 · Caret up. Codex pressed Up in the draft." height="720" src="repeat/20-caret-up.jpg" width="1280"/></a>
+<figcaption><div><strong>20 · Caret up</strong><time datetime="2026-12-13T20:28:24.424Z">20:28:24.424 UTC</time></div><p>Codex pressed Up in the draft.</p>
+<code>Reply box · Scroll 0 / 2,688 px · Caret 0</code></figcaption></figure><figure><a href="repeat/21-caret-down.jpg"><img alt="21 · Caret down. Codex pressed Down in the draft." height="720" src="repeat/21-caret-down.jpg" width="1280"/></a>
+<figcaption><div><strong>21 · Caret down</strong><time datetime="2026-12-13T20:28:24.933Z">20:28:24.933 UTC</time></div><p>Codex pressed Down in the draft.</p>
+<code>Reply box · Scroll 0 / 2,688 px · Caret 13</code></figcaption></figure><figure><a href="repeat/22-clear-draft.jpg"><img alt="22 · Clear draft. Codex cleared the draft without sending it." height="720" src="repeat/22-clear-draft.jpg" width="1280"/></a>
+<figcaption><div><strong>22 · Clear draft</strong><time datetime="2026-12-13T20:28:25.601Z">20:28:25.601 UTC</time></div><p>Codex cleared the draft without sending it.</p>
+<code>Reply box · Scroll 0 / 2,688 px · Caret 0</code></figcaption></figure></div></section><section id="requests"><h2>Requests and limits</h2>
+<p>The local Caddy proxy recorded requests for the page and the conversation. The browser did not expose network payloads or correlation IDs. The traces match the route and UTC window. They establish successful page and conversation loads. The DOM measurements establish focus and scrolling.</p>
+<p>The traces retain the 502 responses around development restarts, including a command-line probe at 20:11:11 UTC. The measured interactions followed successful loads. Focus and scrolling are browser state, so no database comparison applies. The public logs omit hostnames, local paths and project and conversation identifiers.</p>
+<h2>Other checks</h2>
+<p>The two focused Jest suites passed. The component test checks the rendered attribute. The browser run tests native scrolling. Frontend TypeScript, lint and formatting checks also passed.</p>
+<pre><code class="language-sh">cd frontend
+pnpm exec jest --runInBand --runTestsByPath src/scenes/max/components/AiFirstMaxInstance.test.tsx src/scenes/max/maxScene.test.tsx --forceExit
+</code></pre>
+<p>The browser run used the Lemon composer. It did not exercise Quill, Firefox, Safari or live streaming.</p>
+</section></main></body></html>

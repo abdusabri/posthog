@@ -1,0 +1,21 @@
+{
+  "source": "Local Caddy access trace. Routes omit identifiers. Times are UTC.",
+  "requests": [
+    {
+      "time_utc": "2026-12-13T20:20:55.174Z",
+      "method": "GET",
+      "route": "/project/{project}/ai",
+      "status": 200,
+      "duration_seconds": 0.2689504,
+      "size_bytes": 21198
+    },
+    {
+      "time_utc": "2026-12-13T20:21:03.131Z",
+      "method": "GET",
+      "route": "/api/projects/{project}/conversations/{conversation}/",
+      "status": 200,
+      "duration_seconds": 0.919755422,
+      "size_bytes": 6249
+    }
+  ]
+}
